@@ -69,10 +69,10 @@ def init_sqlite_db():
         
         conn.commit()
         conn.close()
-        print("✓ SQLite database initialized")
+        print("[OK] SQLite database initialized")
         return True
     except Exception as e:
-        print(f"✗ Error initializing SQLite: {e}")
+        print(f"[ERROR] Error initializing SQLite: {e}")
         return False
 
 def get_sqlite_db():
@@ -98,17 +98,17 @@ def connect_to_mongodb():
         enquiry_collection = db["product_enquiries"]
         
         USE_MONGODB = True
-        print("✓ MongoDB connected successfully")
+        print("[OK] MongoDB connected successfully")
         return True
         
     except (ConnectionFailure, ServerSelectionTimeoutError) as e:
-        print(f"✗ MongoDB connection failed: {e}")
-        print("  → Switching to SQLite fallback")
+        print(f"[ERROR] MongoDB connection failed: {e}")
+        print("  -> Switching to SQLite fallback")
         USE_MONGODB = False
         return False
     except Exception as e:
-        print(f"✗ Unexpected error connecting to MongoDB: {e}")
-        print("  → Switching to SQLite fallback")
+        print(f"[ERROR] Unexpected error connecting to MongoDB: {e}")
+        print("  -> Switching to SQLite fallback")
         USE_MONGODB = False
         return False
 
